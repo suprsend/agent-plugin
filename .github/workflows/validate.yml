@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 24
       - name: JSON files parse
-        run: for f in plugin.json mcp.json .agents/plugins/marketplace.json .cursor-plugin/marketplace.json .cursor-plugin/plugin.json; do jq empty "$f"; done
+        run: for f in plugin.json mcp.json .mcp.json .agents/plugins/marketplace.json .cursor-plugin/marketplace.json .cursor-plugin/plugin.json; do jq empty "$f"; done
       - name: The Cursor files match plugin.json
         run: |
           test "$(jq -r .version .cursor-plugin/plugin.json)" = "$(jq -r .version plugin.json)"
